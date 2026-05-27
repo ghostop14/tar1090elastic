@@ -1,0 +1,43 @@
+# tar1090elastic configuration file
+#
+# Copy to tar1090elastic.yaml (or /etc/default/tar1090elastic.yaml) and fill
+# in your environment-specific values. The live file is gitignored so your
+# credentials won't leak back into the repo.
+#
+# CLI flags always override YAML values; YAML values override argparse defaults.
+# Required fields: elasticsearch.url, elasticsearch.index, tar1090.url.
+
+elasticsearch:
+  # Backend auto-detected from GET / by default. Uncomment to be explicit:
+  # backend_type: elasticsearch     # or "opensearch" to skip the auto-detect probe
+  url: https://elastic:CHANGE_ME@elkstack.example.com:9200
+  # username: elastic             # basic-auth username (alternative to url-embedded creds)
+  # password: CHANGE_ME           # basic-auth password
+  # api_key: ""                   # Elasticsearch API key (ES only; not supported by OpenSearch)
+  verify_tls: true
+  index: tar1090
+  no_datastream: false
+  skip_index_setup: false
+
+tar1090:
+  url: http://adsb.example.local/tar1090
+  scan_delay_s: 10
+
+observer:
+  lat: 0.0
+  lon: 0.0
+  alt_m: 0
+  name: ""
+
+alerts:
+  enabled: true
+  rules_file: /opt/sdr/adsb/tar1090elastic/alert_rules.json
+  callsign_file: /opt/sdr/adsb/tar1090elastic/military_callsigns.json
+  slack:
+    webhook_url: https://hooks.slack.com/services/CHANGE/ME/CHANGE_ME
+    display_name: "ADS-B Monitor"
+  analytics:
+    base_url: ""
+    token: ""
+    domain: ""
+    insecure: false

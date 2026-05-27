@@ -1,0 +1,20 @@
+{
+  "policy": {
+    "description": "Rotate tar1090-* indices after 7 days or 20 GB; delete after 60 days.",
+    "default_state": "hot",
+    "states": [
+      {
+        "name": "hot",
+        "actions": [
+          { "rollover": { "min_index_age": "7d",
+                          "min_primary_shard_size": "20gb" } }
+        ],
+        "transitions": [
+          { "state_name": "delete", "conditions": { "min_index_age": "60d" } }
+        ]
+      },
+      { "name": "delete", "actions": [{ "delete": {} }], "transitions": [] }
+    ],
+    "ism_template": [ { "index_patterns": ["tar1090-*"], "priority": 100 } ]
+  }
+}

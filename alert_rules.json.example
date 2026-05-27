@@ -1,0 +1,81 @@
+{
+  "_comment": "tar1090elastic alerting rules. anomaly_rules: required-condition gates (all listed conditions must match); proximity_geofence: targeted per-aircraft scenarios. Callsign prefix data is in military_callsigns.json (separate file). Copy this file to alert_rules.json, fill in the placeholders, and the live file will be gitignored. SlackNotifier is the default delivery channel; see adsb-elastic.service.example for --slack-webhook.",
+  "_optional_analytics_block": "If your deployment has a private analytics ingest API (bearer-token authenticated ECS alert POSTs), promote this key to 'analytics' (drop the leading underscore) and fill in the values. Both delivery channels can run in parallel — Slack via webhook, analytics via API. With this key prefixed by underscore, the engine ignores it and only the Slack channel is used. See: _analytics_example below for the shape.",
+  "_analytics_example": {
+    "enabled": true,
+    "base_url": "https://YOUR_ALERT_API_HOST:PORT",
+    "domain": "adsb",
+    "token": "INSERT_BEARER_TOKEN_HERE",
+    "insecure": false,
+    "min_severity": "info"
+  },
+  "_anomaly_design_note": "Rules use required-condition gates (all conditions must match), not weighted scoring. Available condition tokens: no_position, position_lost, military, pia, callsign_match, low_altitude. Add/remove tokens in 'conditions' to tighten or broaden a rule. min_messages applies when no_position or position_lost is in conditions; max_altitude_ft applies when low_altitude is. For loitering_near_position, set center_lat/center_lon to your receiver (or any point of interest) and max_miles to the desired radius.",
+  "anomaly_rules": [
+    {
+      "name": "silent_military_callsign",
+      "enabled": true,
+      "alert_label": "Silent military aircraft with suspicious callsign",
+      "alert_category": "concealed_presence",
+      "description": "Aircraft that has NEVER broadcast position AND is dbFlags-military AND matches a known military/ISR callsign prefix. The combination of identifiable military operator, recognized callsign family, and intentionally withheld position is the highest-confidence anomaly signature this engine can produce.",
+      "conditions": ["no_position", "military", "callsign_match"],
+      "min_messages": 10,
+      "realert_minutes": 60
+    },
+    {
+      "name": "military_callsign",
+      "enabled": false,
+      "alert_label": "Military aircraft with suspicious callsign",
+      "alert_category": "callsign_match",
+      "description": "Military aircraft with a suspicious-callsign match, regardless of position. Optional broader rule — enable when you want alerts even for aircraft that do broadcast position.",
+      "conditions": ["military", "callsign_match"],
+      "realert_minutes": 60
+    },
+    {
+      "name": "military_near_position",
+      "enabled": true,
+      "alert_label": "Military aircraft loitering near point of interest",
+      "alert_category": "loitering",
+      "description": "Military aircraft loitering near the configured point. Fires when the per-aircraft position centroid is within max_miles of (center_lat, center_lon) and at least min_observations in-zone positions have been recorded (~7.5 min of presence at tar1090's 10s refresh).",
+      "conditions": ["military", "loitering_near_position"],
+      "center_lat": 0.0,
+      "center_lon": 0.0,
+      "max_miles": 3,
+      "min_observations": 45,
+      "realert_minutes": 60
+    },
+    {
+      "name": "callsign_near_position",
+      "enabled": true,
+      "alert_label": "Callsign-matched aircraft loitering near point of interest",
+      "alert_category": "loitering",
+      "description": "Callsign-matched (military/ISR/LE prefix) aircraft loitering near the configured point. Same loitering criteria as military_near_position.",
+      "conditions": ["callsign_match", "loitering_near_position"],
+      "center_lat": 0.0,
+      "center_lon": 0.0,
+      "max_miles": 3,
+      "min_observations": 45,
+      "realert_minutes": 60
+    }
+  ],
+  "helicopter_t_allowlist": [
+    "B412","EC30","EC35","EC45","H125","H130","H135","H145",
+    "A109","A119","R44","R66","S76","AS50","AS55","AW39"
+  ],
+  "proximity_geofence": [
+    {
+      "name": "example_helicopter_fence",
+      "enabled": false,
+      "alert_label": "Target helicopter near point of interest",
+      "alert_category": "targeted_aircraft",
+      "description": "Example geofence: fires when a specific helicopter registration enters a circular zone around (center) with altitude in the configured band. Set registrations to the tail numbers of interest, center to the point of interest, and adjust radius/altitude as needed.",
+      "registrations": ["N00000A"],
+      "type": "helicopter",
+      "center": [0.0, 0.0],
+      "radius_miles": 3.0,
+      "altitude_max_ft": 2000,
+      "altitude_min_ft": null,
+      "leave_dwell_minutes": 5,
+      "realert_minutes": 60
+    }
+  ]
+}

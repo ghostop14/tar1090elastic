@@ -1,0 +1,57 @@
+{
+  "_comment": "OSINT-derived callsign prefixes commonly associated with military/ISR/LE operations. Match is starts-with, case-insensitive against stripped flight callsign. First match wins (order matters for disambiguation, e.g. REAPER before MQ). Extend freely; an optional 'source' key per entry is permitted and ignored by the engine.",
+  "prefixes": [
+    {"prefix": "VADER",   "common_use": "Reported ISR/special ops callsign"},
+    {"prefix": "REAPR",   "common_use": "Ambiguous — historically MQ-9 Reaper UAS, but local observations (Category A6, 614 kt max, FL400+) suggest heavy bombers (likely B-1B Lancer) also use this callsign family. Check category and speed to disambiguate."},
+    {"prefix": "REAPER",  "common_use": "Ambiguous — historically MQ-9 Reaper UAS, but heavy bomber units also reportedly use REAPER. Disambiguate by ADS-B category (MQ-9 is A1; B-1B is A6)."},
+    {"prefix": "HUNTR",   "common_use": "MQ-1 Predator UAS operations (legacy / training)"},
+    {"prefix": "BORDR",   "common_use": "CBP MQ-9 Guardian UAS — border/coastal surveillance"},
+    {"prefix": "GUARDIAN","common_use": "CBP MQ-9 Guardian UAS"},
+
+    {"prefix": "SPECTR",  "common_use": "AC-130 gunship (SPECTRE/SPECTR families) — special operations"},
+    {"prefix": "GRIM",    "common_use": "AC-130W Stinger II gunship"},
+    {"prefix": "TALON",   "common_use": "MC-130 special operations (infiltration/exfil/refuel)"},
+    {"prefix": "SOAR",    "common_use": "160th SOAR (Night Stalkers) — Army special ops aviation"},
+
+    {"prefix": "SHADO",   "common_use": "RC-26B surveillance (DOD ISR, frequently supports LE drug interdiction)"},
+    {"prefix": "SPAR",    "common_use": "USAF Special Air Mission — support/smaller exec transport"},
+    {"prefix": "SAM",     "common_use": "USAF Special Air Mission — heavy VIP/exec transport (89 AW)"},
+    {"prefix": "ARRIS",   "common_use": "Reported ISR/military pattern"},
+    {"prefix": "ANVIL",   "common_use": "Reported military/ISR pattern"},
+    {"prefix": "OTIS",    "common_use": "Reported military/ISR pattern"},
+    {"prefix": "WARLOK",  "common_use": "Reported military exercise/ISR pattern"},
+
+    {"prefix": "SENTRY",    "common_use": "E-3 Sentry AWACS — airborne early warning"},
+    {"prefix": "MAGIC",     "common_use": "E-3 Sentry AWACS (alternate callsign family)"},
+    {"prefix": "HOMER",     "common_use": "E-3 Sentry AWACS (alternate callsign family)"},
+    {"prefix": "OLIVE",     "common_use": "RC-135V/W Rivet Joint — SIGINT/ELINT collection"},
+    {"prefix": "NIGHTWATCH","common_use": "E-4B National Airborne Operations Center (Boeing 747) — only 4 exist"},
+    {"prefix": "BACN",      "common_use": "E-11A BACN (Battlefield Airborne Communications Node) — high-altitude comms relay"},
+    {"prefix": "JEDI",      "common_use": "E-11A BACN — alternate callsign family"},
+
+    {"prefix": "VIPER",   "common_use": "F-16 Fighting Falcon — most common F-16 callsign (incl. SC ANG 169th FW at McEntire JNGB)"},
+    {"prefix": "VIPR",    "common_use": "F-16 Fighting Falcon — variant spelling"},
+    {"prefix": "RAPTOR",  "common_use": "F-22 Raptor (1st FW, Langley)"},
+    {"prefix": "RAPTR",   "common_use": "F-22 Raptor — variant spelling"},
+    {"prefix": "PANTHER", "common_use": "F-35A Lightning II — 33rd FW Eglin (training)"},
+    {"prefix": "NEMESIS", "common_use": "F-35A Lightning II — 388th FW Hill AFB"},
+    {"prefix": "DUDE",    "common_use": "F-15 Eagle squadron callsign family"},
+    {"prefix": "HOGG",    "common_use": "A-10 Thunderbolt II (Warthog) close-air-support"},
+    {"prefix": "WART",    "common_use": "A-10 Thunderbolt II (Warthog) — variant spelling"},
+
+    {"prefix": "DOOM",    "common_use": "B-1B Lancer strategic bomber"},
+    {"prefix": "VENOM",   "common_use": "USMC AH-1Z Viper attack helicopter"},
+
+    {"prefix": "REACH",   "common_use": "USAF airlift (C-5/C-17/C-130 strategic & tactical lift)"},
+    {"prefix": "RCH",     "common_use": "USAF airlift — abbreviated REACH callsign (ICAO 7-char limit forces RCH+digits)"},
+    {"prefix": "PAT",     "common_use": "US Army Priority Air Transport (UC-35, C-12 King Air) — Army VIP/staff lift"},
+    {"prefix": "KING",    "common_use": "HC-130J Combat King II — combat search and rescue"},
+    {"prefix": "TREK",    "common_use": "KC-135/KC-46 aerial refueling tanker"},
+    {"prefix": "SHELL",   "common_use": "KC-135/KC-10 aerial refueling tanker"},
+
+    {"prefix": "OMAHA",   "common_use": "Federal law enforcement aviation (various agencies)"},
+    {"prefix": "DUKE",    "common_use": "F-15E Strike Eagle — 48th FW RAF Lakenheath"},
+
+    {"prefix": "MQ",      "common_use": "Generic MQ-series unmanned aircraft callsign"}
+  ]
+}

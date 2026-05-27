@@ -1,0 +1,413 @@
+{
+  "index_patterns": [
+    "tar1090*"
+  ],
+  "data_stream": {},
+  "priority": 500,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "ecs": {
+          "properties": {
+            "version": {
+              "type": "keyword"
+            }
+          }
+        },
+        "message": {
+          "type": "text"
+        },
+        "event": {
+          "properties": {
+            "kind": {
+              "type": "keyword"
+            },
+            "category": {
+              "type": "keyword"
+            },
+            "type": {
+              "type": "keyword"
+            },
+            "module": {
+              "type": "keyword"
+            },
+            "dataset": {
+              "type": "keyword"
+            },
+            "action": {
+              "type": "keyword"
+            },
+            "created": {
+              "type": "date"
+            }
+          }
+        },
+        "observer": {
+          "properties": {
+            "type": {
+              "type": "keyword"
+            },
+            "vendor": {
+              "type": "keyword"
+            },
+            "product": {
+              "type": "keyword"
+            },
+            "name": {
+              "type": "keyword"
+            },
+            "hostname": {
+              "type": "keyword"
+            },
+            "version": {
+              "type": "keyword"
+            },
+            "geo": {
+              "properties": {
+                "location": {
+                  "type": "geo_point"
+                },
+                "altitude": {
+                  "type": "float"
+                }
+              }
+            }
+          }
+        },
+        "source": {
+          "properties": {
+            "geo": {
+              "properties": {
+                "location": {
+                  "type": "geo_point"
+                },
+                "name": {
+                  "type": "keyword"
+                }
+              }
+            }
+          }
+        },
+        "related": {
+          "properties": {
+            "hosts": {
+              "type": "keyword"
+            }
+          }
+        },
+        "adsb": {
+          "dynamic": "false",
+          "properties": {
+            "hex": {
+              "type": "keyword"
+            },
+            "type": {
+              "type": "keyword"
+            },
+            "flight": {
+              "type": "keyword"
+            },
+            "squawk": {
+              "type": "keyword"
+            },
+            "emergency": {
+              "type": "keyword"
+            },
+            "category": {
+              "type": "keyword"
+            },
+            "on_ground": {
+              "type": "boolean"
+            },
+            "alert": {
+              "type": "boolean"
+            },
+            "spi": {
+              "type": "boolean"
+            },
+            "mlat": {
+              "type": "keyword"
+            },
+            "tisb": {
+              "type": "keyword"
+            },
+            "icao_url": {
+              "type": "keyword"
+            },
+            "registration": {
+              "type": "keyword"
+            },
+            "type_code": {
+              "type": "keyword"
+            },
+            "description": {
+              "type": "keyword"
+            },
+            "operator": {
+              "type": "keyword"
+            },
+            "year": {
+              "type": "keyword"
+            },
+            "dbflags_raw": {
+              "type": "integer"
+            },
+            "flags": {
+              "properties": {
+                "military": {
+                  "type": "boolean"
+                },
+                "interesting": {
+                  "type": "boolean"
+                },
+                "pia": {
+                  "type": "boolean"
+                },
+                "ladd": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "altitude": {
+              "properties": {
+                "baro_ft": {
+                  "type": "integer"
+                },
+                "geom_ft": {
+                  "type": "integer"
+                },
+                "nav_mcp_ft": {
+                  "type": "integer"
+                },
+                "nav_fms_ft": {
+                  "type": "integer"
+                }
+              }
+            },
+            "velocity": {
+              "properties": {
+                "gs_kts": {
+                  "type": "float"
+                },
+                "ias_kts": {
+                  "type": "float"
+                },
+                "tas_kts": {
+                  "type": "float"
+                },
+                "mach": {
+                  "type": "float"
+                },
+                "baro_rate_fpm": {
+                  "type": "integer"
+                },
+                "geom_rate_fpm": {
+                  "type": "integer"
+                }
+              }
+            },
+            "track_deg": {
+              "type": "float"
+            },
+            "track_calc_deg": {
+              "type": "float"
+            },
+            "track_rate_dps": {
+              "type": "float"
+            },
+            "roll_deg": {
+              "type": "float"
+            },
+            "heading": {
+              "properties": {
+                "magnetic_deg": {
+                  "type": "float"
+                },
+                "true_deg": {
+                  "type": "float"
+                }
+              }
+            },
+            "nav": {
+              "properties": {
+                "qnh_mb": {
+                  "type": "float"
+                },
+                "heading_deg": {
+                  "type": "float"
+                },
+                "modes": {
+                  "type": "keyword"
+                }
+              }
+            },
+            "atmosphere": {
+              "properties": {
+                "wind_dir_deg": {
+                  "type": "float"
+                },
+                "wind_speed_kts": {
+                  "type": "float"
+                },
+                "oat_c": {
+                  "type": "float"
+                },
+                "tat_c": {
+                  "type": "float"
+                }
+              }
+            },
+            "integrity": {
+              "properties": {
+                "nic": {
+                  "type": "integer"
+                },
+                "rc": {
+                  "type": "integer"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "nic_baro": {
+                  "type": "integer"
+                },
+                "nac_p": {
+                  "type": "integer"
+                },
+                "nac_v": {
+                  "type": "integer"
+                },
+                "sil": {
+                  "type": "integer"
+                },
+                "sil_type": {
+                  "type": "keyword"
+                },
+                "gva": {
+                  "type": "integer"
+                },
+                "sda": {
+                  "type": "integer"
+                }
+              }
+            },
+            "signal": {
+              "properties": {
+                "rssi_dbfs": {
+                  "type": "float"
+                },
+                "messages": {
+                  "type": "long"
+                },
+                "seen_s": {
+                  "type": "float"
+                },
+                "seen_pos_s": {
+                  "type": "float"
+                }
+              }
+            },
+            "last_position": {
+              "properties": {
+                "location": {
+                  "type": "geo_point"
+                },
+                "nic": {
+                  "type": "integer"
+                },
+                "rc": {
+                  "type": "integer"
+                },
+                "seen_pos_s": {
+                  "type": "float"
+                }
+              }
+            },
+            "rough_position": {
+              "properties": {
+                "location": {
+                  "type": "geo_point"
+                }
+              }
+            },
+            "gps_ok_position": {
+              "properties": {
+                "location": {
+                  "type": "geo_point"
+                }
+              }
+            },
+            "gps_ok_before": {
+              "type": "float"
+            },
+            "range": {
+              "properties": {
+                "distance_nm": {
+                  "type": "float"
+                },
+                "distance_km": {
+                  "type": "float"
+                },
+                "distance_mi": {
+                  "type": "float"
+                },
+                "bearing_deg": {
+                  "type": "float"
+                },
+                "bearing_cardinal": {
+                  "type": "keyword"
+                },
+                "elevation_deg": {
+                  "type": "float"
+                }
+              }
+            },
+            "time": {
+              "properties": {
+                "hour_utc": {
+                  "type": "integer"
+                },
+                "day_of_week_utc": {
+                  "type": "keyword"
+                },
+                "hour_local": {
+                  "type": "integer"
+                },
+                "day_of_week_local": {
+                  "type": "keyword"
+                }
+              }
+            },
+            "snapshot": {
+              "properties": {
+                "now_epoch": {
+                  "type": "double"
+                },
+                "messages_total": {
+                  "type": "long"
+                }
+              }
+            },
+            "callsign_match": {
+              "properties": {
+                "prefix": {
+                  "type": "keyword"
+                },
+                "common_use": {
+                  "type": "keyword"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

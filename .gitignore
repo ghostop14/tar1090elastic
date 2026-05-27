@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.eric6project/
+.eric7project/
+.jedi/
+.playwright-mcp/
+
+# Live deployment files — carry environment-specific values (receiver
+# coordinates, credentials, slack webhook, optional analytics token).
+# Copy the .example versions and fill in for your environment.
+alert_rules.json
+tar1090-elastic.service
+
+# Live YAML config — contains ES credentials, slack webhook, analytics token.
+tar1090elastic.yaml
+
+# Local Claude notes (deployment-specific, not for public eyes).
+CLAUDE.local.md

@@ -1,0 +1,33 @@
+# /etc/systemd/system/tar1090-elastic.service
+#
+# Example systemd unit. Copy to tar1090-elastic.service (gitignored), adjust if
+# needed, then install with:
+#     sudo cp tar1090-elastic.service /etc/systemd/system/
+#     sudo systemctl daemon-reload
+#     sudo systemctl enable --now tar1090-elastic
+#
+# Runtime configuration (Elasticsearch credentials, observer coordinates, Slack
+# webhook, alert rules, etc.) lives in a YAML config file. The script searches
+# the following paths in order, first match wins:
+#     <script_dir>/tar1090elastic.yaml
+#     /etc/tar1090elastic/tar1090elastic.yaml
+#     /etc/default/tar1090elastic.yaml
+# Use --config <path> to override. See tar1090elastic.example.yaml for the
+# schema. Lock the live config file to mode 0640 since it contains secrets.
+
+[Unit]
+Description=ADS-B to Elasticsearch Bridge (tar1090elastic)
+After=network.target tar1090.service
+Requires=tar1090.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sdr/adsb/tar1090elastic/
+ExecStart=/usr/bin/python3 /opt/sdr/adsb/tar1090elastic/tar1090elastic.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=10
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
