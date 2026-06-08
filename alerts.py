@@ -121,6 +121,21 @@ class Notifier:
 
 
 # ---------------------------------------------------------------------------
+# Deep-link helper
+# ---------------------------------------------------------------------------
+
+def adsbx_deep_link(hex_code: str) -> str:
+    """ADS-B Exchange deep-link by ICAO 24-bit hex.
+
+    The globe map opens centered on the aircraft with its recent track. Shared
+    by the Slack notifier (rendered as a <url|text> link) and the analytics
+    alert notifier (sent as alert.external_link.url so the elk-ui panels show a
+    one-click external-info button), keeping the two link forms from drifting.
+    """
+    return f"https://globe.adsbexchange.com/?icao={hex_code.lower()}"
+
+
+# ---------------------------------------------------------------------------
 # Slack notifier
 # ---------------------------------------------------------------------------
 
@@ -157,10 +172,9 @@ class SlackNotifier(Notifier):
                 icon = ":large_blue_circle:"
             line = f"{icon} *{a.rule_name}*: {a.message}"
             if a.hex:
-                # ADS-B Exchange deep-link by ICAO 24-bit hex. The globe map opens
-                # centered on the aircraft with its recent track. Slack renders
-                # <url|text> as a clickable link.
-                adsbx = f"https://globe.adsbexchange.com/?icao={a.hex.lower()}"
+                # Slack renders <url|text> as a clickable link to the aircraft's
+                # live track. Same deep-link is sent to the analytics alert API.
+                adsbx = adsbx_deep_link(a.hex)
                 line += f"  <{adsbx}|:airplane: Track on ADS-B Exchange>"
             parts.append(line)
 
@@ -309,6 +323,15 @@ class AnalyticsAlertNotifier(Notifier):
                         "lon": float(alert.aircraft_lon),
                     }
                 }
+            }
+
+        # Optional external-info deep-link. elk-ui renders this as a one-click
+        # "open external" button in its alert panels; the server sanitizes the
+        # URL (https/http only) before storing. Same link the Slack message uses.
+        if alert.hex:
+            body["alert"]["external_link"] = {
+                "url": adsbx_deep_link(alert.hex),
+                "label": "Track on ADS-B Exchange",
             }
         return body
 
